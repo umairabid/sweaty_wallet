@@ -9,12 +9,12 @@ jobs:
     env:
       BUNDLE_ONLY: rubocop
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: ruby/setup-ruby@v1.227.0
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
           working-directory: ./main_app
-      - uses: reviewdog/action-rubocop@v2.21.2
+      - uses: reviewdog/action-rubocop@v2
         with:
           use_bundler: true
           workdir: ./main_app

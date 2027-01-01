@@ -1,10 +1,9 @@
 #!/bin/bash -e
 
 # If running the rails server then create or migrate existing database
-if [ "${1}" == "./bin/rails" ] && [ "${2}" == "server" ]; then
-  ./bin/rails db:prepare
+if [[ "${1}" == "rails" || "${1}" == "./bin/rails" || "${1}" == "bin/rails" ]] && [ "${2}" == "server" ]; then
+  rm -rf tmp/pids/server.pid
+  bundle exec rails db:prepare
 fi
-
-rm -rf tmp/pids/server.pid
 
 exec "${@}"

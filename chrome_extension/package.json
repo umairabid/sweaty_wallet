@@ -9,6 +9,6 @@
     "build": "npm run build_td && npm run build_cibc && npm run build_example_bank"
   },
   "devDependencies": {
-    "esbuild": "0.25.1"
+    "esbuild": "0.28.2"
   }
 }

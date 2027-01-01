@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-ruby '3.3.6'
+ruby '4.0.10'
 
 # Bundle edge Rails instead: gem "rails"
 gem 'rails', '~> 8.1'
@@ -54,7 +54,7 @@ gem 'csv'
 
 gem 'cancancan'
 
-gem 'ruby_llm'
+gem 'ruby_llm', '~> 2.2'
 
 gem 'neighbor'
 
@@ -64,7 +64,7 @@ gem 'requestjs-rails'
 
 gem 'mailjet'
 
-gem 'sidekiq'
+gem 'sidekiq', '~> 8.1'
 
 gem 'redis'
 
@@ -85,8 +85,6 @@ group :development do
 
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
-
-  gem 'mailcatcher'
 
   gem 'debug'
 end

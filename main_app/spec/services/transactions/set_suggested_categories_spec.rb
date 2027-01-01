@@ -20,7 +20,7 @@ RSpec.describe Transactions::SetSuggestedCategories, type: :service do
   let(:suggested_category) { user.categories.sample }
 
   before do
-    expect(RubyLLM).to receive_message_chain(:chat, :with_params, :ask, :content)
+    expect(RubyLLM).to receive_message_chain(:chat, :with_provider_options, :ask, :content)
       .and_return([{ id: transaction.id, category: suggested_category.code }].to_json)
   end
 

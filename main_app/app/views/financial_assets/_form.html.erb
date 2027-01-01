@@ -10,7 +10,7 @@
 
 <div class="mb-6">
   <%= f.label :asset_type, 'Asset Type', class: 'block mb-2 text-sm font-medium text-gray-900' %>
-  <%= f.select :asset_type, options_for_select(Asset::ASSET_TYPES.map { |k, v| [v, k] }), {}, class: 'bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5' %>
+  <%= f.select :asset_type, Asset::ASSET_TYPES.map { |k, v| [v, k.to_s] }, {}, class: 'bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5' %>
 </div>
 
 <div class="mb-6">

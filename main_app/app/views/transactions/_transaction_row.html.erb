@@ -2,7 +2,7 @@
     id="transaction_row_<%= transaction.id %>"
     data-controller="transactions--row"
     data-transaction_id="<%= transaction.id %>"
-    class="bg-white border-b transaction_row border-gray-300">
+    class="border-b last:border-b-0 transaction_row border-gray-300">
     <%- Transaction::COLUMNS.each do |key| %>
       <%- if columns[key[0]].present? && columns[key[0]]== '1' %>
         <%- if key[0] == 'category_name' %>
