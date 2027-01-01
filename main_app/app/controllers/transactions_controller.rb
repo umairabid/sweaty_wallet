@@ -55,7 +55,7 @@ class TransactionsController < ApplicationController
   private
 
   def set_columns
-    default_columns = Transaction::DEFAULT_COLUMNS.map { |k| [k, '1'] }.to_h
+    default_columns = Transaction::DEFAULT_COLUMNS.to_h { |k| [k, '1'] }
     @columns = params[:columns] ? params[:columns].to_unsafe_hash : default_columns
   end
 

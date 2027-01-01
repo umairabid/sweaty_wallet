@@ -24,7 +24,7 @@ class TransactionRules::PersistCondition
     group = find_group
     raise CustomerError, 'Group not found' if group.blank?
 
-    if @condition_group[:join_by].blank? && group['conditions'].size > 0
+    if @condition_group[:join_by].blank? && group['conditions'].size.positive?
       raise CustomerError,
         'Needs join_by'
     end
@@ -36,7 +36,7 @@ class TransactionRules::PersistCondition
     group = find_group
     raise CustomerError, 'Group not found' if group.blank?
 
-    if @condition[:join_by].blank? && group['conditions'].size > 0
+    if @condition[:join_by].blank? && group['conditions'].size.positive?
       raise CustomerError,
         'Needs join_by'
     end

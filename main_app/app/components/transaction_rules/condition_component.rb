@@ -33,10 +33,10 @@ class TransactionRules::ConditionComponent < ViewComponent::Base
   end
 
   def categories_by_id
-    @categories_by_id ||= @references[:categories].map { |p| [p[1].to_s, p[0]] }.to_h
+    @categories_by_id ||= @references[:categories].to_h { |p| [p[1].to_s, p[0]] }
   end
 
   def accounts_by_id
-    @accounts_by_id ||= @references[:accounts].map { |p| [p[1].to_s, p[0]] }.to_h
+    @accounts_by_id ||= @references[:accounts].to_h { |p| [p[1].to_s, p[0]] }
   end
 end

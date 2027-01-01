@@ -26,7 +26,7 @@ class ExampleBanksController < ApplicationController
     count = rand(15..20)
 
     @transactions = count.times.map do |i|
-      is_transaction_credit = is_credit ? (i % 4 != 0) : (i % 5 == 0)
+      is_transaction_credit = is_credit ? (i % 4 != 0) : (i % 5).zero?
       {
         date: dates.sample.strftime('%b %d, %Y'),
         description: descriptions.sample,

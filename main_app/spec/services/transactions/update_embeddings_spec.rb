@@ -15,7 +15,7 @@ RSpec.describe Transactions::UpdateEmbeddings, type: :service do
   let(:service) { described_class.new(transactions) }
   let(:vectors) do
     [
-      Transaction::DIMENSION_COUNT.times.map { |i| i * 1 },
+      Transaction::DIMENSION_COUNT.times.map { |i| i },
       Transaction::DIMENSION_COUNT.times.map { |i| i * 2 },
       Transaction::DIMENSION_COUNT.times.map { |i| i * 3 }
     ]

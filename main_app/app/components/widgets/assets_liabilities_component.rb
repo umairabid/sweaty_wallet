@@ -37,7 +37,7 @@ class Widgets::AssetsLiabilitiesComponent < ViewComponent::Base
           show: true, magicType: { type: %w[line bar] }
         },
         legend: { show: true }
-      },
+      }
     }
   end
 

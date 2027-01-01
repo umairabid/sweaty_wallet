@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe Transactions::ScopeBuilder do
-
   let(:user) { create(:user) }
   let(:bank) { 'rbc' }
   let(:connector) { create(:connector, user:, bank:) }
@@ -31,8 +30,10 @@ RSpec.describe Transactions::ScopeBuilder do
   context 'when show duplicates is true' do
     let(:params) { { show_duplicates: '1' } }
     let!(:t1) { create(:transaction, account:, category:, is_credit: true) }
-    let!(:t2) { create(:transaction, account:, category:, is_credit: true, description: t1.description, amount: t1.amount) }
-
+    let!(:t2) do
+      create(:transaction, account:, category:, is_credit: true, description: t1.description,
+        amount: t1.amount)
+    end
 
     it 'returns duplicate transactions' do
       result = subject.call
@@ -40,7 +41,10 @@ RSpec.describe Transactions::ScopeBuilder do
     end
 
     context 'when other transaction has different amount' do
-      let!(:t3) { create(:transaction, account:, category:, is_credit: true, description: t1.description, amount: 100) }
+      let!(:t3) do
+        create(:transaction, account:, category:, is_credit: true, description: t1.description,
+          amount: 100)
+      end
 
       it 'does not return different transaction' do
         result = subject.call
@@ -50,7 +54,10 @@ RSpec.describe Transactions::ScopeBuilder do
     end
 
     context 'when other transaction has same description but with extra spaces' do
-      let!(:t3) { create(:transaction, account:, category:, is_credit: true, description: "  #{t1.description}  ", amount: t1.amount) }
+      let!(:t3) do
+        create(:transaction, account:, category:, is_credit: true, description: "  #{t1.description}  ",
+          amount: t1.amount)
+      end
 
       it 'does return transaction as duplicate' do
         result = subject.call
@@ -103,7 +110,7 @@ RSpec.describe Transactions::ScopeBuilder do
     let(:rule) { instance_double(TransactionRule, id: 1) }
     let(:params) { { transaction_rule_id: 1 } }
     let(:applier) { instance_double(TransactionRules::ApplyRule, preview: base_scope) }
-    
+
     before do
       allow(TransactionRule).to receive(:find).and_return(rule)
     end

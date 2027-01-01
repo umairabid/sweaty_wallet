@@ -48,7 +48,7 @@ class Transactions::ScopeBuilder
         account_id
       ) as duplicate_count
     SQL
-    query  = Transaction.unscoped.select('id').from(
+    query = Transaction.unscoped.select('id').from(
       @base_scope.select(from_sql)
     ).where('duplicate_count > ?', 1).where('deleted_at IS NULL')
     duplicate_ids = query.map(&:id)

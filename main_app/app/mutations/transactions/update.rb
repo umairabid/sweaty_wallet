@@ -3,7 +3,7 @@ class Transactions::Update < BaseMutation
 
   def mutate
     update_params = params
-    update_params[:category_id] = nil if params.dig(:category_id).to_i < 1
+    update_params[:category_id] = nil if params[:category_id].to_i < 1
     @model.attributes = update_params
     @model.save!
     @model

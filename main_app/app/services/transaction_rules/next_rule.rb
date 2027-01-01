@@ -17,7 +17,7 @@ class TransactionRules::NextRule
 
       rule = rules[index]
       applier = TransactionRules::ApplyRule.new(rule)
-      return rule if applier.preview_count > 0
+      return rule if applier.preview_count.positive?
 
       # Move to the next index, wrapping around with modulo
       index = (index + 1) % n

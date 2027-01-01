@@ -1,5 +1,4 @@
 class TransactionsRepository
-
   def initialize(base_scope)
     @base_scope = base_scope.preload(:category)
   end
@@ -15,7 +14,7 @@ class TransactionsRepository
       .group(:category_id)
       .order(cat_amount: :desc)
   end
-  
+
   def for_range(range)
     @base_scope
       .exclude_transfers

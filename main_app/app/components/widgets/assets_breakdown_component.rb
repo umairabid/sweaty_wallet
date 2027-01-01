@@ -29,7 +29,7 @@ class Widgets::AssetsBreakdownComponent < ViewComponent::Base
       { name: k.to_s.humanize, value: }
     end
   end
-  
+
   def options
     {
       options: {
@@ -37,8 +37,7 @@ class Widgets::AssetsBreakdownComponent < ViewComponent::Base
           show: true, magicType: { type: %w[line bar] }
         },
         legend: { show: true }
-      },
+      }
     }
   end
-
 end

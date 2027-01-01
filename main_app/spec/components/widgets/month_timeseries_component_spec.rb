@@ -16,7 +16,6 @@ RSpec.describe Widgets::MonthTimeseriesComponent, type: :repository do
 
   describe '#expenses_time_series' do
     context 'when multiple transactions on day' do
-
       it 'returns sum of transactions for day' do
         data = subject.data
         series = data[0][:data]
@@ -33,7 +32,7 @@ RSpec.describe Widgets::MonthTimeseriesComponent, type: :repository do
         let(:another_date) { start_of_month + 10.day }
         let!(:another_transaction) do
           create(:transaction, account: account, date: another_date, is_credit: false,
-                 category: cat)
+            category: cat)
         end
 
         it 'returns sum of transactions for day' do
@@ -45,4 +44,3 @@ RSpec.describe Widgets::MonthTimeseriesComponent, type: :repository do
     end
   end
 end
-

@@ -23,7 +23,7 @@ class Seeds::UserCategories
   end
 
   def call
-    CATEGORIES.keys.each do |key|
+    CATEGORIES.each_key do |key|
       parent_cat = Category.find_or_create_by!(user: @user, name: key)
       CATEGORIES[key].each do |c|
         Category.find_or_create_by!(user: @user, name: c, parent_category_id: parent_cat.id)

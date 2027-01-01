@@ -9,7 +9,7 @@ class Transactions::Model
   def initialize(user, params = {})
     @user = user
     ATTRIBUTES.each do |attr|
-      if attr == :show_duplicates || attr == :exclude_transfers
+      if %i[show_duplicates exclude_transfers].include?(attr)
         instance_variable_set("@#{attr}", params[attr] == '1')
       elsif attr == :categories
         instance_variable_set("@#{attr}", params[attr] || [])

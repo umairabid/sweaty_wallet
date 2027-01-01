@@ -1,5 +1,4 @@
 class Transactions::Create < BaseMutation
-
   private
 
   def mutate

@@ -1,6 +1,7 @@
 class Transactions::ExportJob < ApplicationJob
   include Broadcastable
   include Rails.application.routes.url_helpers
+
   queue_as :default
 
   def perform(user, filters: {})

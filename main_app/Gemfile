@@ -5,7 +5,7 @@ source 'https://rubygems.org'
 ruby '4.0.10'
 
 # Bundle edge Rails instead: gem "rails"
-gem 'rails', '~> 8.1'
+gem 'rails', '~> 8.1', '>= 8.1.4.1'
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem 'sprockets-rails'
@@ -14,7 +14,7 @@ gem 'sprockets-rails'
 gem 'pg'
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem 'puma'
+gem 'puma', '>= 8.0.3'
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem 'importmap-rails'

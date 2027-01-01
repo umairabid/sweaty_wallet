@@ -8,7 +8,7 @@ class Seeds::Transactions
     'Payroll Deposit',
     'Reversed service fee',
     'PAYMENT - THANK YOU'
-  ]
+  ].freeze
 
   DEBIT_DESCRIPTIONS = [
     'GUMROAD.CO* TRAVIS STE',
@@ -108,7 +108,7 @@ class Seeds::Transactions
     'Visa Debit purchase - 1703 | BCAA - INSURANC',
     'C-LOVERS FISH & CHIPS ABB',
     'Deposit interest'
-  ]
+  ].freeze
 
   include Callable
 
@@ -120,7 +120,7 @@ class Seeds::Transactions
 
   def call
     @count.downto(0) do |i|
-      is_credit = i % 3 == 0
+      is_credit = (i % 3).zero?
       descriptions = is_credit ? CREDIT_DESCRIPTIONS : DEBIT_DESCRIPTIONS
       FactoryBot.create(:transaction,
         account: @account,

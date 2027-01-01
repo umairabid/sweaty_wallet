@@ -53,5 +53,5 @@ Rails.application.routes.draw do
 
   resources :blocking_jobs, only: %(show)
 
-  resources :example_banks, only: [:index, :show]
+  resources :example_banks, only: %i[index show]
 end

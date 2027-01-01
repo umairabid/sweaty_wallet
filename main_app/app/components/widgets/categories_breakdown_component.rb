@@ -12,8 +12,7 @@ class Widgets::CategoriesBreakdownComponent < ViewComponent::Base
       .where(is_credit: false)
       .limit(10)
       .preload(:category)
-      .map { |t| [t.category.name, t.cat_amount] }
-      .to_h
+      .to_h { |t| [t.category.name, t.cat_amount] }
   end
 
   def options

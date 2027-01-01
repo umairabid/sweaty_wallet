@@ -1,5 +1,5 @@
 class CustomerError < ArgumentError
   def initialize(message = 'Incorrect Input')
-    super(message)
+    super
   end
 end

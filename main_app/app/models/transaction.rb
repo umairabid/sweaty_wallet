@@ -4,11 +4,11 @@ class Transaction < ApplicationRecord
   DIMENSION_COUNT = 768
 
   COLUMNS = {
-    'id' => { label: 'ID', value: ->(t) { t.id } },
+    'id' => { label: 'ID', value: lambda(&:id) },
     'date' => { label: 'Date', value: ->(t) { t.date.strftime('%d %b %Y') } },
-    'external_id' => { label: 'External ID', value: ->(t) { t.external_id } },
-    'description' => { label: 'Description', value: ->(t) { t.description } },
-    'amount' => { label: 'Amount', value: ->(t) { t.amount } },
+    'external_id' => { label: 'External ID', value: lambda(&:external_id) },
+    'description' => { label: 'Description', value: lambda(&:description) },
+    'amount' => { label: 'Amount', value: lambda(&:amount) },
     'type' => { label: 'Type', value: ->(t) { t.is_credit ? 'Credit' : 'Debit' } },
     'category_name' => { label: 'Category', value: ->(t) { t.category&.name || 'Uncategorized' } },
     'account_name' => { label: 'Account', value: ->(t) { t.account.name } },

@@ -15,7 +15,7 @@ class TransactionRules::DeleteCondition
     if group['conditions'].blank?
       parent = find_parent(@group_id)
       parent['conditions'].delete_at(parent['conditions'].index(group)) if parent.present?
-    elsif @index == 0
+    elsif @index.zero?
       group['conditions'][0].delete('join_by')
     end
     @transaction_rule.save!
@@ -28,7 +28,7 @@ class TransactionRules::DeleteCondition
     return nil if group['type'] != 'group'
     return group if group['id'] == @group_id
 
-    conditions = group.dig('conditions') || []
+    conditions = group['conditions'] || []
     groups = conditions.map do |c|
       find_group(c)
     end

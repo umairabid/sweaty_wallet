@@ -6,7 +6,7 @@ class Asset < ApplicationRecord
     investment: 'Investment',
     other_asset: 'Other Asset',
     other_liability: 'Other Liability'
-  }
+  }.freeze
 
   POSITIVE_ASSET_TYPES = %i[real_estate vehicle investment other_asset].freeze
 
