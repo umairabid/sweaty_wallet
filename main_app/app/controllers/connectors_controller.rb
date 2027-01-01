@@ -37,19 +37,10 @@ class ConnectorsController < ApplicationController
   def create
     @connector = current_user.connectors.find_or_initialize_by(bank:)
     @connector.assign_attributes(connector_params)
-    @connector.save
+    saved = @connector.save
     ConnectBankJob.perform_later(@connector) if @connector.valid?
 
-    respond_to do |format|
-      format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(:new_connector, template: 'connectors/new', locals: {
-          connector: @connector,
-          bank:,
-          mode: params[:mode],
-          start_direct_process: @connector.save
-        })
-      end
-    end
+    render_new_connector_stream(start_direct_process: saved)
   end
 
   def new_direct
@@ -81,6 +72,21 @@ class ConnectorsController < ApplicationController
   end
 
   private
+
+  def render_new_connector_stream(start_direct_process:)
+    locals = {
+      connector: @connector,
+      bank:,
+      mode: params[:mode],
+      start_direct_process:
+    }
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(:new_connector,
+          template: 'connectors/new', locals:)
+      end
+    end
+  end
 
   def bank
     params[:bank]

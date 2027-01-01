@@ -55,8 +55,8 @@ RSpec.describe Transactions::ScopeBuilder do
 
     context 'when other transaction has same description but with extra spaces' do
       let!(:t3) do
-        create(:transaction, account:, category:, is_credit: true, description: "  #{t1.description}  ",
-          amount: t1.amount)
+        create(:transaction, account:, category:, is_credit: true,
+          description: "  #{t1.description}  ", amount: t1.amount)
       end
 
       it 'does return transaction as duplicate' do

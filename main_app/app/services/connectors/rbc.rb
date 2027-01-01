@@ -22,7 +22,14 @@ class Connectors::Rbc
   def call_fa
     @page.go_to('https://secure.royalbank.com/statics/login-service-ui/index#/full/signin')
     broadcast({ status: 'logging_in' })
+    submit_credentials
+    complete_two_factor
+    @browser.quit
+  end
 
+  private
+
+  def submit_credentials
     wait_and_fill_node("//input[@id='userName']", @params[:username])
     sleep(5)
     wait_and_click_node("//a[@id='signinNext']")
@@ -30,7 +37,9 @@ class Connectors::Rbc
     wait_and_fill_node("//input[@id='password']", @params[:password])
     sleep(10)
     wait_and_click_node("//button[@id='signinNext']")
+  end
 
+  def complete_two_factor
     wait_for_node(@page, '//core-banking-trusted-device-notification')
     broadcast({ status: 'confirm_two_factor_notification' })
 
@@ -40,10 +49,7 @@ class Connectors::Rbc
 
     wait_for_node(@page, '//rbc-account-summary-layout')
     broadcast({ status: 'login_complete' })
-    @browser.quit
   end
-
-  private
 
   def wait_and_click_node(selector)
     node = wait_for_node(@page, selector)

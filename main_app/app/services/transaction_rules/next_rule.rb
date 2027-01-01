@@ -7,20 +7,20 @@ class TransactionRules::NextRule
   end
 
   def call
-    rules = @user.transaction_rules.order(name: :asc, id: :asc)
-    current_rule_index = rules.find_index { |rule| rule.id == @transaction_rule.id }
-    n = rules.size
-    end_index = current_rule_index % n
-    index = (current_rule_index + 1) % n
-    loop do
-      break if index == end_index
-
-      rule = rules[index]
-      applier = TransactionRules::ApplyRule.new(rule)
-      return rule if applier.preview_count.positive?
-
-      # Move to the next index, wrapping around with modulo
-      index = (index + 1) % n
+    rules = ordered_rules
+    current_index = rules.find_index { |rule| rule.id == @transaction_rule.id }
+    candidate_rules(rules, current_index).find do |rule|
+      TransactionRules::ApplyRule.new(rule).preview_count.positive?
     end
+  end
+
+  private
+
+  def ordered_rules
+    @user.transaction_rules.order(name: :asc, id: :asc).to_a
+  end
+
+  def candidate_rules(rules, current_index)
+    rules.rotate(current_index + 1)[0...-1]
   end
 end

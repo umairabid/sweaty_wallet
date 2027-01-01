@@ -19,7 +19,8 @@ class Transactions::UpdateEmbeddings
 
   def update_embeddings!
     @transactions.each_with_index do |transaction, index|
-      transaction.embedding = descriptions.size == 1 ? embeddings.vectors : embeddings.vectors[index]
+      vector = descriptions.size == 1 ? embeddings.vectors : embeddings.vectors[index]
+      transaction.embedding = vector
       transaction.save!
     end
   end

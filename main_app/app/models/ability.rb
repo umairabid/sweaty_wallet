@@ -8,15 +8,24 @@ class Ability
     can :manage, :example_bank
 
     if user.id.nil?
-      can :manage, :session
-      can :manage, :registration
-      can :manage, :password
-      can :manage, :confirmation
-      cannot :destroy, :session
+      guest_abilities
+      return
     end
 
-    return unless user.id
+    user_abilities
+  end
 
+  private
+
+  def guest_abilities
+    can :manage, :session
+    can :manage, :registration
+    can :manage, :password
+    can :manage, :confirmation
+    cannot :destroy, :session
+  end
+
+  def user_abilities
     can :manage, :dashboard
     can :manage, :account
     can :manage, :transaction

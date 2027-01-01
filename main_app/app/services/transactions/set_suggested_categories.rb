@@ -7,9 +7,15 @@ class Transactions::SetSuggestedCategories
   end
 
   def call
+    apply_suggestions(fetch_suggestions)
+  end
+
+  def fetch_suggestions
     chat = RubyLLM.chat.with_provider_options(generationConfig: schema)
-    content = chat.ask(prompt).content
-    suggestions = JSON.parse(content)
+    JSON.parse(chat.ask(prompt).content)
+  end
+
+  def apply_suggestions(suggestions)
     transactions_by_id = transactions.index_by(&:id)
     suggestions.each do |suggestion|
       transaction = transactions_by_id[suggestion['id']]

@@ -19,23 +19,33 @@ class Transactions::ScopeBuilder
   end
 
   def call
-    @scope = rule_applier.preview if has? :transaction_rule_id
-    @scope = @scope.where('description ilike ?', "%#{query}%") if has? :query
-    @scope = @scope.where(accounts: { connector_id: bank }) if has? :bank
-    @scope = @scope.where(is_credit: type == 'credit') if has? :type
-    @scope = @scope.where(account_id:) if has? :account_id
-    @scope = @scope.where(account: { account_type: }) if has? :account_type
-    @scope = @scope.exclude_transfers if has? :exclude_transfers
+    apply_basic_filters
+    apply_account_filters
     @scope = @scope.preload(account: :connector)
-
-    add_time_range if has? :time_range
-    add_categories if has? :categories
-    add_duplicates if has? :show_duplicates
-
+    apply_advanced_filters
     @scope
   end
 
   private
+
+  def apply_basic_filters
+    @scope = rule_applier.preview if has? :transaction_rule_id
+    @scope = @scope.where('description ilike ?', "%#{query}%") if has? :query
+    @scope = @scope.where(is_credit: type == 'credit') if has? :type
+    @scope = @scope.exclude_transfers if has? :exclude_transfers
+  end
+
+  def apply_account_filters
+    @scope = @scope.where(accounts: { connector_id: bank }) if has? :bank
+    @scope = @scope.where(account_id:) if has? :account_id
+    @scope = @scope.where(account: { account_type: }) if has? :account_type
+  end
+
+  def apply_advanced_filters
+    add_time_range if has? :time_range
+    add_categories if has? :categories
+    add_duplicates if has? :show_duplicates
+  end
 
   def add_duplicates
     from_sql = <<~SQL

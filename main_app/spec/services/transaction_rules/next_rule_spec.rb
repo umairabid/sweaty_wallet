@@ -2,12 +2,12 @@ require 'rails_helper'
 
 RSpec.describe TransactionRules::NextRule do
   let(:user) { create(:user) }
-  let(:category_1) { create(:category, user: user, name: 'Category 1') }
-  let!(:rule_1) { create(:transaction_rule, user: user, category: category_1, name: 'a') }
-  let!(:rule_2) { create(:transaction_rule, user: user, category: category_1, name: 'b') }
-  let!(:rule_3) { create(:transaction_rule, user: user, category: category_1, name: 'b') }
-  let!(:rule_4) { create(:transaction_rule, user: user, category: category_1, name: 'c') }
-  let!(:rule_5) { create(:transaction_rule, user: user, category: category_1, name: 'd') }
+  let(:category1) { create(:category, user: user, name: 'Category 1') }
+  let!(:rule1) { create(:transaction_rule, user: user, category: category1, name: 'a') }
+  let!(:rule2) { create(:transaction_rule, user: user, category: category1, name: 'b') }
+  let!(:rule3) { create(:transaction_rule, user: user, category: category1, name: 'b') }
+  let!(:rule4) { create(:transaction_rule, user: user, category: category1, name: 'c') }
+  let!(:rule5) { create(:transaction_rule, user: user, category: category1, name: 'd') }
 
   context 'when rule has same name' do
     before do
@@ -16,7 +16,7 @@ RSpec.describe TransactionRules::NextRule do
       end
     end
     it 'returns next rule' do
-      expect(TransactionRules::NextRule.call(rule_2)).to eq(rule_3)
+      expect(TransactionRules::NextRule.call(rule2)).to eq(rule3)
     end
   end
 
@@ -31,7 +31,7 @@ RSpec.describe TransactionRules::NextRule do
       end
     end
     it 'returns next rule' do
-      expect(TransactionRules::NextRule.call(rule_2)).to eq(rule_4)
+      expect(TransactionRules::NextRule.call(rule2)).to eq(rule4)
     end
   end
 end

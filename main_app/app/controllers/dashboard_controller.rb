@@ -18,6 +18,10 @@ class DashboardController < ApplicationController
   end
 
   def set_date
-    @date = (params[:date].present? && Date.parse(params[:date])) || Time.zone.now.to_date.beginning_of_month
+    @date = if params[:date].present?
+              Date.parse(params[:date])
+            else
+              Time.zone.now.to_date.beginning_of_month
+            end
   end
 end

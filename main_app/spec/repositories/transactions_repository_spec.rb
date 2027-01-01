@@ -16,7 +16,8 @@ RSpec.describe TransactionsRepository, type: :repository do
 
   describe '#for_range_by_day' do
     it 'returns transactions for the given range' do
-      expect(subject.for_range_by_day(start_of_month..end_of_month).select(:date).count).to eq({ date => 3 })
+      result = subject.for_range_by_day(start_of_month..end_of_month).select(:date).count
+      expect(result).to eq({ date => 3 })
     end
   end
 

@@ -1,6 +1,10 @@
 AllCops:
   SuggestExtensions: false
   NewCops: enable
+  Exclude:
+    - 'bin/**/*'
+    - 'db/schema.rb'
+    - 'db/migrate/**/*'
 
 Style/Documentation:
   Enabled: false

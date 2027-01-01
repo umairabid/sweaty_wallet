@@ -24,22 +24,25 @@ class TransactionRules::ApplyRule
   def build_group_query(group)
     raise CustomerError, 'Group must have conditions' if group['conditions'].blank?
 
-    first_condition = nil
-    group['conditions'].each do |condition|
-      built_condition = condition['type'] == 'group' ? build_group_query(condition) : build_condition(condition)
-      join_by = condition['join_by']
-
-      if join_by.blank?
-        first_condition = built_condition
-      elsif join_by == 'or'
-        first_condition = first_condition.or(built_condition)
-      elsif join_by == 'and'
-        first_condition = first_condition.and(built_condition)
-      else
-        raise "Unsupported join type: #{join_by}"
-      end
+    combined = group['conditions'].reduce(nil) do |acc, condition|
+      built = build_node(condition)
+      join_conditions(acc, built, condition['join_by'])
     end
-    @arel_table.grouping(first_condition)
+    @arel_table.grouping(combined)
+  end
+
+  def build_node(condition)
+    return build_group_query(condition) if condition['type'] == 'group'
+
+    build_condition(condition)
+  end
+
+  def join_conditions(existing, built, join_by)
+    return built if join_by.blank?
+    return existing.or(built) if join_by == 'or'
+    return existing.and(built) if join_by == 'and'
+
+    raise "Unsupported join type: #{join_by}"
   end
 
   def build_condition(condition)
@@ -47,22 +50,29 @@ class TransactionRules::ApplyRule
     value = condition['value']
 
     case column
-    when 'category_id'
-      @arel_table[:category_id].eq(value)
     when 'tags'
-      tags = value.split(',').map(&:strip)
-      conditions = tags.map do |tag|
-        @arel_table[:description].matches("%#{tag}%", nil)
-      end
-      conditions.reduce { |acc, condition| acc.and(condition) }
+      build_tags_condition(value)
     when 'transaction_type'
       @arel_table[:is_credit].eq(value == 'credit')
-    when 'bank_account_id'
-      @arel_table[:account_id].eq(value)
-    when 'amount'
-      @arel_table[:amount].eq(value)
     else
-      raise "Unsupported condition type: #{column}"
+      build_equality_condition(column, value)
     end
+  end
+
+  def build_equality_condition(column, value)
+    arel_column = {
+      'category_id' => :category_id,
+      'bank_account_id' => :account_id,
+      'amount' => :amount
+    }[column]
+    raise "Unsupported condition type: #{column}" unless arel_column
+
+    @arel_table[arel_column].eq(value)
+  end
+
+  def build_tags_condition(value)
+    tags = value.split(',').map(&:strip)
+    conditions = tags.map { |tag| @arel_table[:description].matches("%#{tag}%", nil) }
+    conditions.reduce { |acc, cond| acc.and(cond) }
   end
 end

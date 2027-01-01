@@ -11,7 +11,8 @@ RSpec.describe ConnectorsController, type: :controller do
 
     context 'post #import' do
       it 'schedules import job' do
-        expect(Connectors::ImportBankJob).to receive(:perform_later).and_return(double(job_id: '123'))
+        expect(Connectors::ImportBankJob).to receive(:perform_later)
+          .and_return(double(job_id: '123'))
         post :import, params: { bank: connector.bank }
       end
     end

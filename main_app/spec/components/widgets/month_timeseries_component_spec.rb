@@ -38,7 +38,8 @@ RSpec.describe Widgets::MonthTimeseriesComponent, type: :repository do
         it 'returns sum of transactions for day' do
           data = subject.data
           series = data[0][:data]
-          expect(series[another_date]).to eq(another_transaction.amount + transactions.sum(&:amount))
+          expected_amount = another_transaction.amount + transactions.sum(&:amount)
+          expect(series[another_date]).to eq(expected_amount)
         end
       end
     end

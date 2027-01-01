@@ -12,16 +12,20 @@ class TransactionRules::DeleteCondition
     raise CustomerError, 'Group not found' if group.blank?
 
     group['conditions'].delete_at(@index)
+    cleanup_group(group)
+    @transaction_rule.save!
+  end
+
+  private
+
+  def cleanup_group(group)
     if group['conditions'].blank?
       parent = find_parent(@group_id)
       parent['conditions'].delete_at(parent['conditions'].index(group)) if parent.present?
     elsif @index.zero?
       group['conditions'][0].delete('join_by')
     end
-    @transaction_rule.save!
   end
-
-  private
 
   def find_group(group = nil)
     group ||= @transaction_rule.conditions

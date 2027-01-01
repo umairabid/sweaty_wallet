@@ -1,6 +1,8 @@
 class Transactions::Model
-  ATTRIBUTES = %i[query categories time_range start_date end_date account_type bank type account_id selects
-                  show_duplicates transaction_rule_id exclude_transfers].freeze
+  ATTRIBUTES = %i[
+    query categories time_range start_date end_date account_type bank type
+    account_id selects show_duplicates transaction_rule_id exclude_transfers
+  ].freeze
 
   attr_reader(*ATTRIBUTES)
 

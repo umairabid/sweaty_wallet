@@ -7,7 +7,10 @@ class CurrentUserRepository
   end
 
   def categories
-    @base_scope.categories.where.not(parent_category_id: nil).order(name: :asc).preload(:parent_category)
+    @base_scope.categories
+      .where.not(parent_category_id: nil)
+      .order(name: :asc)
+      .preload(:parent_category)
   end
 
   def parent_categories

@@ -21,19 +21,26 @@ class ExampleBanksController < ApplicationController
 
   def set_transactions
     is_credit = params[:id] == 'credit'
-    descriptions = is_credit ? credit_descriptions : debit_descriptions
-    dates = ((Date.today - 1.month)..Date.today).to_a
-    count = rand(15..20)
+    transactions = rand(15..20).times.map { |i| build_transaction(i, is_credit) }
+    @transactions = transactions.sort_by { |t| Date.parse(t[:date]) }.reverse
+  end
 
-    @transactions = count.times.map do |i|
-      is_transaction_credit = is_credit ? (i % 4 != 0) : (i % 5).zero?
-      {
-        date: dates.sample.strftime('%b %d, %Y'),
-        description: descriptions.sample,
-        amount: format('%.2f', rand(5.0..500.0)),
-        type: is_transaction_credit ? 'credit' : 'debit'
-      }
-    end.sort_by { |t| Date.parse(t[:date]) }.reverse
+  def build_transaction(index, is_credit)
+    is_transaction_credit = is_credit ? (index % 4 != 0) : (index % 5).zero?
+    {
+      date: sample_dates.sample.strftime('%b %d, %Y'),
+      description: transaction_descriptions(is_credit).sample,
+      amount: format('%.2f', rand(5.0..500.0)),
+      type: is_transaction_credit ? 'credit' : 'debit'
+    }
+  end
+
+  def sample_dates
+    @sample_dates ||= ((Date.today - 1.month)..Date.today).to_a
+  end
+
+  def transaction_descriptions(is_credit)
+    is_credit ? credit_descriptions : debit_descriptions
   end
 
   def credit_descriptions

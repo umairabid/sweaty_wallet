@@ -25,6 +25,7 @@ class TransactionRules::ConditionGroupComponent < ViewComponent::Base
   def component_class
     return if @level.zero?
 
-    'space-y-3 rounded-lg border bg-card text-card-foreground shadow-sm border-l-4 border-l-orange-500 bg-orange-50/30 mt-4 p-4'
+    'space-y-3 rounded-lg border bg-card text-card-foreground shadow-sm ' \
+      'border-l-4 border-l-orange-500 bg-orange-50/30 mt-4 p-4'
   end
 end

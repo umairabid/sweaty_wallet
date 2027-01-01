@@ -10,8 +10,7 @@ class Transactions::ListComponent < ViewComponent::Base
     @options = args[:options] || DEFAULT_OPTIONS
     @empty_state = args[:empty_state]
 
-    @columns = args[:columns] || Transaction::DEFAULT_COLUMNS.to_h { |k| [k, '1'] }
-    @columns['suggested_category'] = '1' if @options[:with_suggestions]
+    @columns = build_columns(args[:columns])
 
     @filter = args[:filter]
     @page = args[:page] || 1
@@ -22,6 +21,12 @@ class Transactions::ListComponent < ViewComponent::Base
   end
 
   private
+
+  def build_columns(columns)
+    cols = columns || Transaction::DEFAULT_COLUMNS.to_h { |k| [k, '1'] }
+    cols['suggested_category'] = '1' if @options[:with_suggestions]
+    cols
+  end
 
   def before_render
     set_transactions

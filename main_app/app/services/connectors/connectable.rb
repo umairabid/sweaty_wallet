@@ -20,6 +20,7 @@ module Connectors::Connectable
       node = page.at_xpath(selector)
       return node if node.present?
     rescue Ferrum::NodeNotFoundError
+      # Retry after delay when node is not yet present
     end
     sleep(delay)
     wait_for_node(page, selector, max_tries:, current_try: current_try + 1, delay:)
